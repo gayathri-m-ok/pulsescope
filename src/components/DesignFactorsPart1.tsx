@@ -9,6 +9,7 @@ import {
   useReducedMotion,
   type MotionValue,
 } from 'framer-motion';
+import { mobileReveal, useIsDesktop } from '@/hooks/useIsDesktop';
 import { Layers, Palette, Sparkles, Maximize2 } from 'lucide-react';
 
 const SERIF = { fontFamily: 'var(--font-serif), Georgia, serif' } as const;
@@ -143,11 +144,14 @@ function Flashcard({
   factor,
   motionStyle,
   rm,
+  index,
 }: {
   factor: (typeof FACTORS_1_TO_3)[number];
   motionStyle: { opacity: MotionValue<number>; y: MotionValue<number> };
   rm: boolean;
+  index: number;
 }) {
+  const isDesktop = useIsDesktop();
   const Icon = factor.icon;
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -173,20 +177,22 @@ function Flashcard({
       <motion.div
         onMouseMove={onMove}
         onMouseLeave={onLeave}
-        initial={rm ? false : { rotate: factor.tilt }}
-        whileHover={rm ? undefined : { rotate: 0, y: -6, scale: 1.02 }}
-        style={
-          rm
-            ? undefined
-            : {
-                opacity: motionStyle.opacity,
-                y: motionStyle.y,
-                rotateX,
-                rotateY,
-                transformStyle: 'preserve-3d',
-              }
-        }
-        className="flex h-full flex-col justify-between gap-3 max-lg:!opacity-100 max-lg:!transform-none rounded-[28px] border border-white/85 bg-[#FDF9F4]/55 p-3 shadow-[0_20px_50px_-16px_rgba(35,38,47,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl transition-shadow duration-300 hover:shadow-[0_28px_60px_-14px_rgba(49,71,58,0.24)]"
+        {...(isDesktop
+          ? {
+              initial: rm ? (false as const) : { rotate: factor.tilt },
+              whileHover: rm ? undefined : { rotate: 0, y: -6, scale: 1.02 },
+              style: rm
+                ? undefined
+                : {
+                    opacity: motionStyle.opacity,
+                    y: motionStyle.y,
+                    rotateX,
+                    rotateY,
+                    transformStyle: 'preserve-3d' as const,
+                  },
+            }
+          : mobileReveal(rm, index * 0.08))}
+        className="flex h-full flex-col justify-between gap-3 rounded-[28px] border border-white/85 bg-[#FDF9F4]/55 p-3 shadow-[0_20px_50px_-16px_rgba(35,38,47,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl transition-shadow duration-300 hover:shadow-[0_28px_60px_-14px_rgba(49,71,58,0.24)]"
       >
         {/* UPPER SIDE: Interactive Mode A vs. Mode B Visual Demo */}
         <div>
@@ -218,6 +224,7 @@ function Flashcard({
 export default function DesignFactorsPart1() {
   const containerRef = useRef<HTMLDivElement>(null);
   const rm = !!useReducedMotion();
+  const isDesktop = useIsDesktop();
   const [jarFailed, setJarFailed] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -261,23 +268,21 @@ export default function DesignFactorsPart1() {
   return (
     <div id="factors-part-1" ref={containerRef} className="relative z-40 -mt-8 w-full lg:h-[350vh]">
             <motion.section
-        style={rm ? undefined : { y: sheetY }}
-        className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#F3ECE1] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] max-lg:!transform-none sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
+        key={isDesktop ? 'desktop' : 'mobile'}
+        style={rm || !isDesktop ? undefined : { y: sheetY }}
+        className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#F3ECE1] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
         <div className="relative mx-auto flex w-full max-w-[86rem] flex-col px-4 sm:px-8 lg:block lg:px-10">
           {/* LEFT STAGE: AURELIA Cream Jar */}
           <motion.div
-            style={
-              rm
-                ? { y: '-50%' }
-                : {
-                    left: jarLeft,
-                    x: jarX,
-                    y: '-50%',
-                    scale: jarScale,
-                  }
-            }
-            className="pointer-events-none relative z-10 mx-auto mb-6 flex w-full max-w-[240px] items-center justify-center max-lg:order-2 max-lg:mt-5 sm:max-w-[380px] max-lg:!left-auto max-lg:!transform-none lg:absolute lg:top-1/2 lg:mb-0 lg:w-[34%] lg:max-w-[460px]"
+            {...(isDesktop
+              ? {
+                  style: rm
+                    ? { y: '-50%' }
+                    : { left: jarLeft, x: jarX, y: '-50%', scale: jarScale },
+                }
+              : mobileReveal(rm))}
+            className="pointer-events-none relative z-10 mx-auto mb-6 flex w-full max-w-[240px] items-center justify-center max-lg:order-2 max-lg:mt-5 sm:max-w-[380px] lg:absolute lg:top-1/2 lg:mb-0 lg:w-[34%] lg:max-w-[460px]"
           >
 
             {!jarFailed ? (
@@ -299,11 +304,16 @@ export default function DesignFactorsPart1() {
                   {/* RIGHT COLUMN: Neutral Research Heading + 3 Frosted Glass Tilt Flashcards */}
           <div className="relative z-30 ml-auto w-full min-w-0 lg:w-[63%] max-lg:contents">
 
-            <motion.div style={rm ? undefined : { opacity: headO, y: headY }} className="max-lg:order-1 max-lg:!opacity-100 max-lg:!transform-none">
+            <motion.div
+              {...(isDesktop
+                ? { style: rm ? undefined : { opacity: headO, y: headY } }
+                : mobileReveal(rm))}
+              className="max-lg:order-1"
+            >
               <div className="mb-3 h-1 w-24 overflow-hidden rounded-full bg-[#23262F]/10" aria-hidden>
                 <motion.div
-                  className="h-full origin-left rounded-full bg-[#31473A] max-lg:!transform-none"
-                  style={{ scaleX: rm ? 1 : barScale }}
+                  className="h-full origin-left rounded-full bg-[#31473A]"
+                  style={{ scaleX: rm || !isDesktop ? 1 : barScale }}
                 />
               </div>
 
@@ -329,6 +339,7 @@ export default function DesignFactorsPart1() {
                   factor={factor}
                   motionStyle={cardMotions[idx]}
                   rm={rm}
+                  index={idx}
                 />
               ))}
             </div>

@@ -231,15 +231,22 @@ function drawLabel(
   const muted = '#6E6258';
   const gold = '#9B8067';
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // Artwork is authored on a 2048 x 1024 grid; the backing canvas is 1024 x 512
+  // (75% less texture memory), so scale the drawing context to match.
+  const LABEL_W = 2048;
+  const LABEL_H = 1024;
+
+  ctx.setTransform(canvas.width / LABEL_W, 0, 0, canvas.height / LABEL_H, 0, 0);
+
+  ctx.clearRect(0, 0, LABEL_W, LABEL_H);
 
   ctx.fillStyle = SURFACE[kind];
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, LABEL_W, LABEL_H);
 
   if (kind === 'serum') {
     ctx.strokeStyle = '#D9CBB9';
     ctx.lineWidth = 4;
-    ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+    ctx.strokeRect(24, 24, LABEL_W - 48, LABEL_H - 48);
   }
 
   /* FRONT: minimalist direct print */
@@ -387,15 +394,15 @@ function createLabelTexture(
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
 
-  canvas.width = 2048;
-  canvas.height = 1024;
+  canvas.width = 1024;
+  canvas.height = 512;
 
   drawLabel(canvas, ingredients, directions, kind);
 
   const texture = new THREE.CanvasTexture(canvas);
 
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 16;
+  texture.anisotropy = 8;
 
   texture.wrapS = THREE.RepeatWrapping;
   texture.offset.x = 0.25;
@@ -410,7 +417,7 @@ function createLabelTexture(
 
 function createPinchedTubeGeometry(
   height = 2.08,
-  radialSegs = 96,
+  radialSegs = 48,
   heightSegs = 48
 ): THREE.BufferGeometry {
   const positions: number[] = [];
@@ -590,7 +597,7 @@ function BottleMesh({
       >
         {/* Slim straight-sided translucent amber glass body */}
         <mesh position={[0, -0.29, 0]} castShadow>
-          <cylinderGeometry args={[0.48, 0.48, 1.42, 96]} />
+          <cylinderGeometry args={[0.48, 0.48, 1.42, 48]} />
           <meshPhysicalMaterial
             color="#5A2D14"
             roughness={0.14}
@@ -603,7 +610,7 @@ function BottleMesh({
 
         {/* Soft matte wrap-around cream paper label */}
         <mesh position={[0, -0.31, 0]}>
-          <cylinderGeometry args={[0.485, 0.485, 1.04, 96, 1, true]} />
+          <cylinderGeometry args={[0.485, 0.485, 1.04, 48, 1, true]} />
           <meshStandardMaterial map={labelTex} roughness={0.7} />
         </mesh>
 
@@ -670,7 +677,7 @@ function BottleMesh({
       >
         {/* Low-profile, thick-walled frosted ivory-beige jar */}
         <mesh position={[0, -0.15, 0]} castShadow>
-          <cylinderGeometry args={[0.92, 0.88, 1.15, 96]} />
+          <cylinderGeometry args={[0.92, 0.88, 1.15, 48]} />
           <meshPhysicalMaterial
             color="#EFE4D6"
             roughness={0.42}
@@ -681,13 +688,13 @@ function BottleMesh({
         </mesh>
 
         <mesh position={[0, -0.16, 0]}>
-          <cylinderGeometry args={[0.925, 0.895, 0.88, 96, 1, true]} />
+          <cylinderGeometry args={[0.925, 0.895, 0.88, 48, 1, true]} />
           <meshStandardMaterial map={labelTex} roughness={0.7} />
         </mesh>
 
         {/* Glossy jet-black screw lid, flush with the jar wall */}
         <mesh position={[0, 0.68, 0]} castShadow>
-          <cylinderGeometry args={[0.92, 0.92, 0.36, 96]} />
+          <cylinderGeometry args={[0.92, 0.92, 0.36, 48]} />
           <meshPhysicalMaterial
             color="#141211"
             roughness={0.16}
@@ -697,7 +704,7 @@ function BottleMesh({
         </mesh>
 
         <mesh position={[0, 0.48, 0]}>
-          <cylinderGeometry args={[0.91, 0.91, 0.08, 96]} />
+          <cylinderGeometry args={[0.91, 0.91, 0.08, 48]} />
           <meshPhysicalMaterial
             color="#141211"
             roughness={0.2}
@@ -776,7 +783,7 @@ function BottleMesh({
     >
       {/* Narrow straight-sided frosted creamy peach-beige body */}
       <mesh position={[0, -0.237, 0]} castShadow>
-        <cylinderGeometry args={[0.39, 0.39, 2.04, 96]} />
+        <cylinderGeometry args={[0.39, 0.39, 2.04, 48]} />
         <meshPhysicalMaterial
           color="#EFE2D0"
           roughness={0.38}
@@ -787,13 +794,13 @@ function BottleMesh({
       </mesh>
 
       <mesh position={[0, -0.257, 0]}>
-        <cylinderGeometry args={[0.395, 0.395, 1.56, 96, 1, true]} />
+        <cylinderGeometry args={[0.395, 0.395, 1.56, 48, 1, true]} />
         <meshStandardMaterial map={labelTex} roughness={0.68} />
       </mesh>
 
       {/* Thin shiny metallic gold ring */}
       <mesh position={[0, 0.8, 0]}>
-        <cylinderGeometry args={[0.392, 0.392, 0.055, 96]} />
+        <cylinderGeometry args={[0.392, 0.392, 0.055, 48]} />
         <meshStandardMaterial color="#D4AF7A" metalness={0.9} roughness={0.18} />
       </mesh>
 
@@ -851,6 +858,23 @@ function TouchScrollFix() {
 }
 
 /* ---------------------------------------------
+   WebGL cleanup: free the renderer + GL context when the canvas unmounts
+--------------------------------------------- */
+
+function GLCleanup() {
+  const gl = useThree((state) => state.gl);
+
+  useEffect(() => {
+    return () => {
+      gl.dispose();
+      gl.forceContextLoss();
+    };
+  }, [gl]);
+
+  return null;
+}
+
+/* ---------------------------------------------
    Public component
 --------------------------------------------- */
 
@@ -864,6 +888,28 @@ export default function ProductBottle3D({
   className = 'h-[340px] w-full sm:h-[400px]',
 }: ProductBottle3DProps) {
   const [isInteracting, setIsInteracting] = useState(false);
+
+  // Only keep a live WebGL context while the card is near the viewport
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '250px' }
+    );
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
 
   const kind = useMemo<BottleKind>(() => {
     const key = `${name} ${type || ''}`.toLowerCase();
@@ -917,9 +963,11 @@ export default function ProductBottle3D({
   }, [labelTex]);
 
   return (
-    <div className={`relative select-none ${className}`}>
+    <div ref={wrapRef} className={`relative select-none ${className}`}>
+      {inView && (
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
+        frameloop="always"
         camera={{
           position: [0, 0.12, 5.6],
           fov: 34,
@@ -983,7 +1031,9 @@ export default function ProductBottle3D({
         />
 
         <TouchScrollFix />
+        <GLCleanup />
       </Canvas>
+      )}
     </div>
   );
 }

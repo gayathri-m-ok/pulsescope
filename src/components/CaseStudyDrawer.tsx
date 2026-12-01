@@ -147,6 +147,7 @@ export default function CaseStudyDrawer() {
       if (e.key === 'Escape') setOpen(false);
     };
     window.addEventListener('keydown', esc);
+    document.documentElement.dataset.modalOpen = 'true';
 
     // Block wheel/touch scrolling on the backdrop without touching body/html
     // overflow, so the page behind the drawer stays frozen (no jump to white).
@@ -159,6 +160,7 @@ export default function CaseStudyDrawer() {
 
     return () => {
       window.removeEventListener('keydown', esc);
+      delete document.documentElement.dataset.modalOpen;
       backdrop?.removeEventListener('wheel', stop);
       backdrop?.removeEventListener('touchmove', stop);
     };

@@ -10,6 +10,7 @@ import {
 } from 'framer-motion';
 import { Eye, Info, ShieldCheck, Sparkles } from 'lucide-react';
 import { COMPARATIVE_INSIGHTS } from '@/data/mockData';
+import { mobileReveal, useIsDesktop } from '@/hooks/useIsDesktop';
 
 const SERIF = { fontFamily: 'var(--font-serif), Georgia, serif' } as const;
 
@@ -110,6 +111,7 @@ function TakeawayFlashcard({
 export default function ComparativeInsights() {
   const containerRef = useRef<HTMLDivElement>(null);
   const rm = !!useReducedMotion();
+  const isDesktop = useIsDesktop();
   const [imgSrc, setImgSrc] = useState('/results-water.png');
 
   const { scrollYProgress } = useScroll({
@@ -158,8 +160,9 @@ export default function ComparativeInsights() {
 
       {/* Full-bleed edge-to-edge #ECEAE2 canvas */}
       <motion.section
-        style={rm ? undefined : { y: sheetY }}
-        className="relative flex w-full items-center overflow-hidden bg-[#ECEAE2] shadow-[0_-24px_65px_rgba(24,36,29,0.22)] max-lg:!transform-none lg:sticky lg:top-0 lg:min-h-screen"
+        key={isDesktop ? 'desktop' : 'mobile'}
+        style={rm || !isDesktop ? undefined : { y: sheetY }}
+        className="relative flex w-full items-center overflow-hidden bg-[#ECEAE2] shadow-[0_-24px_65px_rgba(24,36,29,0.22)] lg:sticky lg:top-0 lg:min-h-screen"
       >
         {/* RIGHT 1/3 FULL-HEIGHT FOREST-GREEN PANEL */}
         <motion.div
@@ -242,8 +245,10 @@ export default function ComparativeInsights() {
           </div>
 
           <motion.div
-            style={rm ? undefined : { opacity: contentO, y: contentY }}
-            className="w-full min-w-0 max-lg:!opacity-100 max-lg:!transform-none lg:w-[58%]"
+            {...(isDesktop
+              ? { style: rm ? undefined : { opacity: contentO, y: contentY } }
+              : mobileReveal(rm))}
+            className="w-full min-w-0 lg:w-[58%]"
           >
             <span className="inline-flex items-center rounded-full border border-[#31473A]/20 bg-[#31473A]/10 px-3 py-0.5 font-mono text-[10px] font-bold tracking-widest text-[#31473A]">
               EMPIRICAL RESULTS • MODE A VS. MODE B

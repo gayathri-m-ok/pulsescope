@@ -58,7 +58,7 @@ export default function Hero() {
       id="top"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="flex min-h-screen w-full flex-col overflow-x-clip"
+      className="flex min-h-[100svh] w-full flex-col overflow-x-clip"
     >
       {/* Translucent frosted-glass blur bubbles (not solid white) with playful hover wiggle */}
       <nav className="fixed inset-x-0 top-0 z-30 flex min-w-0 items-center justify-between gap-3 px-4 py-4 sm:px-10">
@@ -124,11 +124,11 @@ export default function Hero() {
                 src="/hero-stage.png"
                 alt="AURELIA Botanics skincare flat-lay with river pebbles, soap foam and baby's-breath flowers"
                 onError={() => setImgFailed(true)}
-                className="block h-[62vh] w-full object-cover object-[50%_30%] sm:h-[66vh] lg:h-[68vh]"
+                className="block h-[46svh] w-full object-cover object-center sm:h-[52svh] lg:h-[58vh]"
               />
             </motion.div>
           ) : (
-            <div className="h-[64vh] w-full bg-[#F4EDE4]" />
+            <div className="h-[46svh] w-full bg-[#F4EDE4] sm:h-[52svh] lg:h-[58vh]" />
           )}
 
           {/* Subtle golden sunlit bokeh motes */}
@@ -171,7 +171,7 @@ export default function Hero() {
       </div>
 
       {/* Slimmer, compact Botanical Forest Green band */}
-      <div className="relative z-10 flex flex-1 flex-col justify-between bg-[#31473A] px-6 pb-4 pt-9 text-center text-[#FDF6EF] sm:px-12 sm:pb-5 sm:pt-11">
+      <div className="relative z-10 flex min-h-[54svh] flex-1 flex-col justify-between bg-[#31473A] px-6 pb-16 pt-9 text-center text-[#FDF6EF] sm:min-h-[48svh] sm:px-12 sm:pb-10 sm:pt-11 lg:min-h-[42vh]">
         <div className="mx-auto my-auto max-w-2xl">
           <motion.p
             {...reveal(0.3)}

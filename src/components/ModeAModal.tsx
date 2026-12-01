@@ -26,6 +26,7 @@ import {
   FLASH_HASHTAGS,
   STUDIO,
 } from "@/data/mockData";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface Product {
   id: string;
@@ -166,6 +167,7 @@ export default function ModeAModal({
   onClose: () => void;
 }) {
   const [mounted, setMounted] = useState(false);
+  useBodyScrollLock();
   const [cart, setCart] = useState([] as CartItem[]);
   const [step, setStep] = useState("cart" as CheckoutStep);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -191,9 +193,6 @@ export default function ModeAModal({
   useEffect(() => {
     if (!mounted) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (drawerOpen) setDrawerOpen(false);
@@ -203,10 +202,10 @@ export default function ModeAModal({
 
     window.addEventListener("keydown", handleEscape);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEscape);
     };
   }, [mounted, drawerOpen, onClose]);
+
 
   useEffect(() => {
     if (!mounted) return;

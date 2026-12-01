@@ -5,6 +5,7 @@ import DesignFactorsPart1 from '@/components/DesignFactorsPart1';
 import DesignFactorsPart2 from '@/components/DesignFactorsPart2';
 import ComparativeInsights from '@/components/ComparativeInsights';
 import CaseStudyDrawer from '@/components/CaseStudyDrawer';
+import PageNavigator from '@/components/PageNavigator';
 
 export default function Page() {
   return (
@@ -19,6 +20,7 @@ export default function Page() {
         PulseScope • Open-science HCI studio • Pilot stimulus for research use
       </footer>
       <CaseStudyDrawer />
+      <PageNavigator />
     </main>
   );
 }

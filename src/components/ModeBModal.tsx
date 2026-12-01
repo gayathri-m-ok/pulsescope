@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, useMotionValue, type MotionValue } from 'framer-motion';
 import {
   X,
@@ -115,11 +116,10 @@ export default function ModeBModal({
 }) {
   const [mounted, setMounted] = useState(false);
 
+  useBodyScrollLock();
+
   useEffect(() => {
     setMounted(true);
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
@@ -127,7 +127,6 @@ export default function ModeBModal({
 
     window.addEventListener('keydown', handleEscape);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleEscape);
     };
   }, [onClose]);

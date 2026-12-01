@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Loader2, CheckCircle2 } from 'lucide-react';
 import { submitToGoogleSheets } from '@/data/mockData';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 const CELLS = [
   'Mode A: Static + High-Urgency Storefront',
@@ -60,14 +61,11 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
     q5: '',
     q6: '',
   });
-  const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+    const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  useBodyScrollLock();
 
   useEffect(() => {
     setMounted(true);
-    const prevBody = document.body.style.overflow;
-    const prevHtml = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
 
     const esc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -75,8 +73,6 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
     window.addEventListener('keydown', esc);
 
     return () => {
-      document.body.style.overflow = prevBody;
-      document.documentElement.style.overflow = prevHtml;
       window.removeEventListener('keydown', esc);
     };
   }, [onClose]);

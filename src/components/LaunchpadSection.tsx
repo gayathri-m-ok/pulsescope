@@ -5,6 +5,7 @@ import { ArrowUpRight, ClipboardList, Lock, Sparkles } from 'lucide-react';
 import ModeAModal from './ModeAModal';
 import ModeBModal from './ModeBModal';
 import SurveyModal from './SurveyModal';
+import { mobileReveal, useIsDesktop } from '@/hooks/useIsDesktop';
 
 const SERIF = { fontFamily: 'var(--font-serif), Georgia, serif' } as const;
 
@@ -16,6 +17,7 @@ const SERUM_MASK_CLASSES =
 export default function LaunchpadSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const rm = !!useReducedMotion();
+  const isDesktop = useIsDesktop();
   const [open, setOpen] = useState<null | 'A' | 'B' | 'S'>(null);
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -45,23 +47,21 @@ export default function LaunchpadSection() {
     <div id="launchpad" ref={containerRef} className="relative z-30 -mt-8 w-full lg:h-[300vh]">
       {/* #EDE1CE matches the exact studio cream backdrop of serum-bottle.png */}
       <motion.section
-        style={rm ? undefined : { y: sheetY }}
-        className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#EDE1CE] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] max-lg:!transform-none sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
+        key={isDesktop ? 'desktop' : 'mobile'}
+        style={rm || !isDesktop ? undefined : { y: sheetY }}
+        className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#EDE1CE] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
         <div className="relative mx-auto w-full max-w-[86rem] px-4 sm:px-8 lg:px-10">
           {/* SERUM STAGE: y: '-50%' inside Framer Motion keeps it vertically centered both in middle & on right */}
           <motion.div
-            style={
-              rm
-                ? { y: '-50%' }
-                : {
-                    right: serumRight,
-                    x: serumX,
-                    y: '-50%',
-                    scale: serumScale,
-                  }
-            }
-            className="relative z-20 mx-auto mb-6 flex w-full max-w-[380px] items-center justify-center sm:max-w-[460px] max-lg:!right-auto max-lg:!transform-none lg:absolute lg:top-1/2 lg:mb-0 lg:w-[40%] lg:max-w-[540px]"
+            {...(isDesktop
+              ? {
+                  style: rm
+                    ? { y: '-50%' }
+                    : { right: serumRight, x: serumX, y: '-50%', scale: serumScale },
+                }
+              : mobileReveal(rm))}
+            className="relative z-20 mx-auto mb-6 flex w-full max-w-[380px] items-center justify-center sm:max-w-[460px] lg:absolute lg:top-1/2 lg:mb-0 lg:w-[40%] lg:max-w-[540px]"
           >
             {!imgFailed ? (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -80,11 +80,15 @@ export default function LaunchpadSection() {
 
           {/* LEFT COLUMN: Headline + Mode A / Mode B cards + survey bar */}
           <div className="relative z-10 mr-auto w-full min-w-0 lg:w-[58%]">
-            <motion.div style={ rm ? undefined : { opacity: headOpacity, y: headY } } className="max-lg:!opacity-100 max-lg:!transform-none">
+            <motion.div
+              {...(isDesktop
+                ? { style: rm ? undefined : { opacity: headOpacity, y: headY } }
+                : mobileReveal(rm))}
+            >
               <div className="mb-3 h-1 w-24 overflow-hidden rounded-full bg-[#23262F]/10" aria-hidden>
                 <motion.div
-                  className="h-full origin-left rounded-full bg-[#31473A] max-lg:!transform-none"
-                  style={{ scaleX: rm ? 1 : barScale }}
+                  className="h-full origin-left rounded-full bg-[#31473A]"
+                  style={{ scaleX: rm || !isDesktop ? 1 : barScale }}
                 />
               </div>
 
@@ -100,8 +104,10 @@ export default function LaunchpadSection() {
               </p>
             </motion.div>
             <motion.div
-              style={rm ? undefined : { opacity: actionsOpacity, y: actionsY }}
-              className="mt-5 space-y-3.5 max-lg:!opacity-100 max-lg:!transform-none"
+              {...(isDesktop
+                ? { style: rm ? undefined : { opacity: actionsOpacity, y: actionsY } }
+                : mobileReveal(rm, 0.1))}
+              className="mt-5 space-y-3.5"
             >
               <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                 {/* MODE A CARD */}
