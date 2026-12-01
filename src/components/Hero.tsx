@@ -119,16 +119,16 @@ export default function Hero() {
               transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
               className="relative w-full"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/hero-stage.png"
                 alt="AURELIA Botanics skincare flat-lay with river pebbles, soap foam and baby's-breath flowers"
                 onError={() => setImgFailed(true)}
-                className="block h-[46svh] w-full object-contain object-center sm:h-[52svh] lg:h-[58vh] lg:object-cover"
+                className="relative aspect-[16/10] w-full object-cover object-center sm:aspect-[16/9] lg:aspect-auto lg:h-[58vh]"
               />
             </motion.div>
           ) : (
-            <div className="h-[46svh] w-full bg-[#F4EDE4] sm:h-[52svh] lg:h-[58vh]" />
+            <div className="h-full w-full object-cover object-center" />
           )}
 
           {/* Subtle golden sunlit bokeh motes */}
