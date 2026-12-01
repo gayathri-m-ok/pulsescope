@@ -365,10 +365,8 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
           NAVIGATION
       ========================================== */}
 
-            <header className="fixed left-0 right-0 top-0 z-[120] px-3 pt-2 sm:px-6 sm:pt-3">
-        <nav className="mx-auto flex max-w-[1560px] items-center justify-between rounded-full border border-white/60 bg-white/30 px-5 py-1.5 shadow-[0_8px_32px_rgba(65,48,33,0.06),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-2xl sm:px-7">
-
-
+      <header className="fixed left-0 right-0 top-0 z-[120] transition-colors max-md:border-b max-md:border-[#181715]/10 max-md:bg-[#FDF6EF]/90 max-md:px-3 max-md:py-2 max-md:backdrop-blur-md md:px-6 md:pt-3">
+        <nav className="mx-auto flex max-w-[1560px] items-center justify-between md:rounded-full md:border md:border-white/60 md:bg-white/30 md:px-7 md:py-1.5 md:shadow-[0_8px_32px_rgba(65,48,33,0.06),inset_0_1px_0_rgba(255,255,255,0.65)] md:backdrop-blur-2xl">
           {/* Brand */}
           <button
             type="button"
@@ -396,7 +394,6 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
               The Products
             </button>
 
-              {/* Desktop link (Line 182) */}
             <button
               type="button"
               onClick={() => scrollToSection('mode-b-flash-sale')}
@@ -404,16 +401,15 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
             >
               Seasonal Archive
             </button>
-
           </div>
 
-                    {/* Right actions */}
+          {/* Right actions */}
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={openBag}
               aria-label={`Open shopping bag, ${totalItems} items`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DCD2] bg-white/60 px-3 py-1.5 text-xs text-[#756B63] transition hover:border-[#B9AA99] hover:bg-[#FBF7F1] sm:px-3.5"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#E5DCD2] bg-white/80 px-3 py-1.5 text-xs text-[#756B63] transition hover:border-[#B9AA99] hover:bg-[#FBF7F1] sm:px-3.5 md:bg-white/60"
             >
               <ShoppingBag size={13} />
               <span>Bag ({totalItems})</span>
@@ -422,7 +418,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#28221F] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#51443C] sm:px-4"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#28221F] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#51443C] sm:px-4"
             >
               <X size={13} />
               <span className="hidden sm:inline">Exit Mode B</span>
@@ -430,35 +426,6 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
             </button>
           </div>
         </nav>
-
-        {/* Mobile navigation */}
-        <div className="mx-auto mt-2 flex max-w-[1560px] justify-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={() => scrollToSection('mode-b-about')}
-            className="rounded-full border border-white/80 bg-[#FBF7F1]/90 px-3 py-2 text-[11px] text-[#756B63] shadow-sm backdrop-blur-xl"
-          >
-            About
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection('mode-b-products')}
-            className="rounded-full border border-white/80 bg-[#FBF7F1]/90 px-3 py-2 text-[11px] text-[#756B63] shadow-sm backdrop-blur-xl"
-          >
-            The Products
-          </button>
-
-          {/* Mobile pill link (Line 231) */}
-          <button
-            type="button"
-            onClick={() => scrollToSection('mode-b-flash-sale')}
-            className="rounded-full border border-white/80 bg-[#FBF7F1]/90 px-3 py-2 text-[11px] text-[#756B63] shadow-sm backdrop-blur-xl"
-          >
-            Archive
-          </button>
-
-        </div>
       </header>
 
       {/* =========================================
