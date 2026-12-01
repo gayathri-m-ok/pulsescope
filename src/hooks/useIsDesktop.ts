@@ -22,12 +22,16 @@ export function useIsDesktop(): boolean {
   );
 }
 
-/** Lightweight entrance reveal used on viewports < 1024px. */
+/** Bottom-to-top "sheet" entrance used on viewports < 1024px. */
 export function mobileReveal(rm: boolean, delay = 0) {
   return {
-    initial: rm ? (false as const) : { opacity: 0, y: 24 },
+    initial: rm ? (false as const) : { opacity: 0, y: 56 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.15 },
-    transition: { duration: 0.55, ease: 'easeOut' as const, delay },
+    viewport: { once: true, amount: 0.12 },
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+      delay,
+    },
   };
 }

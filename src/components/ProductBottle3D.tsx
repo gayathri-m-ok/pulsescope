@@ -18,6 +18,8 @@ export interface ProductBottle3DProps {
   ingredients?: readonly string[] | string[];
   directions?: string;
   className?: string;
+  /** Mount the WebGL canvas immediately (pre-warm) instead of waiting for the viewport */
+  eager?: boolean;
 }
 
 type BottleKind = 'serum' | 'jar' | 'sunscreen' | 'cleanser';
@@ -880,18 +882,30 @@ function GLCleanup() {
 
 const NO_INGREDIENTS: readonly string[] = [];
 
+function getScrollParent(el: HTMLElement): HTMLElement | null {
+  let node = el.parentElement;
+
+  while (node) {
+    if (/(auto|scroll|overlay)/.test(window.getComputedStyle(node).overflowY)) return node;
+    node = node.parentElement;
+  }
+
+  return null;
+}
+
 export default function ProductBottle3D({
   type,
   name,
   ingredients = NO_INGREDIENTS,
   directions,
   className = 'h-[340px] w-full sm:h-[400px]',
+  eager = false,
 }: ProductBottle3DProps) {
   const [isInteracting, setIsInteracting] = useState(false);
 
   // Only keep a live WebGL context while the card is near the viewport
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(eager);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -902,13 +916,37 @@ export default function ProductBottle3D({
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: '250px' }
-    );
-    observer.observe(el);
+    // Inside Mode A/B the page scrolls in a fixed container, so observe against that
+    // container (otherwise rootMargin would be clipped by the container's own bounds).
+    const root = getScrollParent(el);
+    let seen = false;
 
-    return () => observer.disconnect();
+    // Pre-warm: mount once the card is within 750px
+    const enter = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          seen = true;
+          setInView(true);
+        }
+      },
+      { root, rootMargin: '750px 0px' }
+    );
+
+    // Dispose once it is more than 900px away (eager cards stay until first seen)
+    const leave = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && seen) setInView(false);
+      },
+      { root, rootMargin: '900px 0px' }
+    );
+
+    enter.observe(el);
+    leave.observe(el);
+
+    return () => {
+      enter.disconnect();
+      leave.disconnect();
+    };
   }, []);
 
   const kind = useMemo<BottleKind>(() => {

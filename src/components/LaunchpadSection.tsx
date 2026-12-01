@@ -14,6 +14,10 @@ const SERIF = { fontFamily: 'var(--font-serif), Georgia, serif' } as const;
 const SERUM_MASK_CLASSES =
   '[-webkit-mask-image:radial-gradient(ellipse_72%_82%_at_50%_50%,#000_72%,transparent_100%)] [mask-image:radial-gradient(ellipse_72%_82%_at_50%_50%,#000_72%,transparent_100%)] lg:[-webkit-mask-image:radial-gradient(ellipse_56%_62%_at_50%_52%,#000_38%,rgba(0,0,0,0.45)_64%,transparent_86%)] lg:[mask-image:radial-gradient(ellipse_56%_62%_at_50%_52%,#000_38%,rgba(0,0,0,0.45)_64%,transparent_86%)]';
 
+// Mobile only: feather the square photo edges and multiply-blend into the cream section
+const SERUM_MOBILE_BLEND =
+  'max-lg:[-webkit-mask-image:radial-gradient(ellipse_68%_72%_at_50%_50%,black_55%,transparent_92%)] max-lg:[mask-image:radial-gradient(ellipse_68%_72%_at_50%_50%,black_55%,transparent_92%)] max-lg:mix-blend-multiply';
+
 export default function LaunchpadSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const rm = !!useReducedMotion();
@@ -48,7 +52,9 @@ export default function LaunchpadSection() {
       {/* #EDE1CE matches the exact studio cream backdrop of serum-bottle.png */}
       <motion.section
         key={isDesktop ? 'desktop' : 'mobile'}
-        style={rm || !isDesktop ? undefined : { y: sheetY }}
+        {...(isDesktop
+          ? { style: rm ? undefined : { y: sheetY } }
+          : mobileReveal(rm))}
         className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#EDE1CE] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
         <div className="relative mx-auto w-full max-w-[86rem] px-4 sm:px-8 lg:px-10">
@@ -69,7 +75,7 @@ export default function LaunchpadSection() {
                 src="/serum-bottle.png"
                 alt="AURELIA Botanics Vitamin C Serum with golden micro-glitter pool and pipette"
                 onError={() => setImgFailed(true)}
-                className={`h-auto max-h-[220px] w-full object-contain sm:max-h-[260px] lg:max-h-none ${SERUM_MASK_CLASSES}`}
+                className={`h-auto max-h-[220px] w-full object-contain sm:max-h-[260px] lg:max-h-none ${SERUM_MASK_CLASSES} ${SERUM_MOBILE_BLEND}`}
               />
             ) : (
               <div className="flex h-72 w-full items-center justify-center text-center font-serif text-xl italic text-[#31473A]">
@@ -141,7 +147,7 @@ export default function LaunchpadSection() {
                   <div className="p-4 pt-3.5">
                     <button
                       onClick={() => setOpen('A')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3E1907] px-5 py-2.5 text-sm font-semibold text-[#FDF6EF] transition hover:bg-[#2B1104] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3E1907]"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#3E1907] max-lg:min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#FDF6EF] transition hover:bg-[#2B1104] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3E1907]"
                     >
                       Explore Mode A <ArrowUpRight size={16} />
                     </button>
@@ -177,7 +183,7 @@ export default function LaunchpadSection() {
                   <div className="p-4 pt-3.5">
                     <button
                       onClick={() => setOpen('B')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#31473A] px-5 py-2.5 text-sm font-semibold text-[#FDF6EF] transition hover:bg-[#24352B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31473A]"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#31473A] max-lg:min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#FDF6EF] transition hover:bg-[#24352B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31473A]"
                     >
                       Explore Mode B <ArrowUpRight size={16} />
                     </button>
@@ -189,13 +195,13 @@ export default function LaunchpadSection() {
               <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#23262F]/10 bg-white/80 px-4 py-3 backdrop-blur-md sm:flex-row sm:items-center">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <ClipboardList className="shrink-0 text-[#31473A]" size={18} />
-                  <p className="text-xs font-medium text-[#23262F] sm:text-sm">
+                  <p className="min-w-0 break-words text-xs font-medium text-[#23262F] sm:text-sm">
                     Finished exploring? Share your impressions in a six-question survey.
                   </p>
                 </div>
                 <button
                   onClick={() => setOpen('S')}
-                  className="shrink-0 rounded-full border border-[#31473A] bg-[#FDF6EF] px-4 py-1.5 text-xs font-semibold text-[#31473A] transition hover:bg-[#31473A] hover:text-[#FDF6EF] sm:text-sm"
+                  className="shrink-0 rounded-full border border-[#31473A] bg-[#FDF6EF] max-lg:min-h-[44px] px-4 py-1.5 text-xs font-semibold text-[#31473A] transition hover:bg-[#31473A] hover:text-[#FDF6EF] sm:text-sm"
                 >
                   Take Study Survey
                 </button>

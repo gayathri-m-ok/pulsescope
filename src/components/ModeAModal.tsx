@@ -342,14 +342,14 @@ export default function ModeAModal({
           <div className="mt-4 flex flex-col gap-2">
             <button
               onClick={() => addToCart(product)}
-              className="w-full border-2 border-stone-900 bg-white px-3 py-3 text-xs font-black uppercase tracking-widest text-stone-900 transition hover:bg-stone-900 hover:text-white"
+              className="w-full border-2 border-stone-900 bg-white px-3 py-3 text-xs font-black uppercase tracking-widest text-stone-900 transition hover:bg-stone-900 hover:text-white max-lg:min-h-[44px]"
             >
               <Plus className="mr-1 inline h-4 w-4" />
               {flash ? "Add to Cart" : "+ Cart"}
             </button>
             <button
               onClick={() => openCheckout(product)}
-              className="w-full border-2 border-stone-900 bg-red-600 px-3 py-3 text-xs font-black uppercase tracking-widest text-white transition hover:bg-red-800"
+              className="w-full border-2 border-stone-900 bg-red-600 px-3 py-3 text-xs font-black uppercase tracking-widest text-white transition hover:bg-red-800 max-lg:min-h-[44px]"
             >
               BUY NOW! <ArrowRight className="ml-1 inline h-4 w-4" />
             </button>
@@ -362,7 +362,10 @@ export default function ModeAModal({
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] overflow-y-auto overscroll-contain bg-white text-stone-900">
+    <div
+      id="mode-a-scroll-container"
+      className="fixed inset-0 z-[9999] overflow-y-auto overscroll-contain bg-white text-stone-900"
+    >
             {/* STICKY TOP BAR — all controls remain inside the responsive header */}
       <div className="sticky top-0 z-[10000] flex flex-wrap items-center justify-between gap-2 border-b-2 border-red-800 bg-red-600 px-3 py-2.5 text-white sm:px-6">
         <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
@@ -394,14 +397,14 @@ export default function ModeAModal({
               setStep("cart");
               setDrawerOpen(true);
             }}
-            className="flex items-center gap-1.5 border-2 border-stone-900 bg-yellow-300 px-2 py-2 text-[10px] font-black uppercase text-stone-900 hover:bg-white sm:gap-2 sm:px-3 sm:text-xs"
+            className="flex items-center gap-1.5 border-2 border-stone-900 bg-yellow-300 px-2 py-2 text-[10px] font-black uppercase text-stone-900 hover:bg-white sm:gap-2 sm:px-3 sm:text-xs max-lg:min-h-[44px]"
           >
             <ShoppingBag className="h-4 w-4" />
             BAG ({cartCount})
           </button>
           <button
             onClick={onClose}
-            className="flex items-center gap-1.5 border-2 border-white bg-stone-900 px-2 py-2 text-[10px] font-black uppercase text-white hover:bg-red-800 sm:gap-2 sm:px-3 sm:text-xs"
+            className="flex items-center gap-1.5 border-2 border-white bg-stone-900 px-2 py-2 text-[10px] font-black uppercase text-white hover:bg-red-800 sm:gap-2 sm:px-3 sm:text-xs max-lg:min-h-[44px]"
           >
             <X className="h-4 w-4" />
             Exit Mode A
@@ -410,7 +413,7 @@ export default function ModeAModal({
       </div>
 
       {/* SCREEN 1 — HERO */}
-      <section className="flex min-h-[calc(100vh-52px)] flex-col border-b-4 border-stone-900">
+      <section id="mode-a-hero" className="flex min-h-[calc(100vh-52px)] flex-col border-b-4 border-stone-900">
         <div className="grid flex-1 grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-16">
             <div className="mb-6 inline-flex w-fit items-center gap-2 border-2 border-stone-900 bg-yellow-300 px-3 py-2 text-xs font-black uppercase text-red-700">
@@ -615,7 +618,7 @@ export default function ModeAModal({
                   .getElementById("mode-a-products")
                   ?.scrollIntoView({ behavior: "smooth" })
               }
-              className="mt-5 border-2 border-stone-900 bg-yellow-300 px-6 py-3 text-xs font-black uppercase text-red-700 hover:bg-white"
+              className="mt-5 border-2 border-stone-900 bg-yellow-300 px-6 py-3 text-xs font-black uppercase text-red-700 hover:bg-white max-lg:min-h-[44px]"
             >
               Shop More Deals
             </button>
@@ -624,7 +627,7 @@ export default function ModeAModal({
       </section>
 
       {/* ABOUT AURELIA — placed immediately before the footer */}
-      <section className="border-t-4 border-stone-900 bg-white px-4 py-12 sm:px-8 lg:px-12">
+      <section id="mode-a-about" className="border-t-4 border-stone-900 bg-white px-4 py-12 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                     <div className="lg:col-span-5">
             <div className="relative border-4 border-stone-900 bg-[#EDE3D8] p-3">
@@ -706,7 +709,7 @@ export default function ModeAModal({
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t-4 border-stone-900 bg-stone-900 px-6 py-12 text-white md:px-12">
+      <footer id="mode-a-footer" className="border-t-4 border-stone-900 bg-stone-900 px-6 py-12 text-white md:px-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
             <h2 className="text-3xl font-black uppercase tracking-tighter">
@@ -760,7 +763,7 @@ export default function ModeAModal({
           setStep("cart");
           setDrawerOpen(true);
         }}
-        className="fixed bottom-4 right-4 z-[10000] flex items-center gap-2 border-2 border-stone-900 bg-yellow-300 px-4 py-3 text-stone-900 shadow-xl transition hover:bg-red-600 hover:text-white"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[10000] flex items-center gap-2 border-2 border-stone-900 bg-yellow-300 px-4 py-3 text-stone-900 shadow-xl transition hover:bg-red-600 hover:text-white"
       >
         <ShoppingCart className="h-5 w-5" />
         <div className="text-left">
@@ -771,14 +774,14 @@ export default function ModeAModal({
 
       {/* CART DRAWER */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-[10000] flex justify-end overscroll-contain">
+        <div data-bag-drawer className="fixed inset-0 z-[10000] flex justify-end overscroll-contain">
           <button
             aria-label="Close checkout drawer"
             onClick={() => setDrawerOpen(false)}
             className="absolute inset-0 bg-black/70"
           />
 
-          <div className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto overscroll-contain border-l-4 border-stone-900 bg-white shadow-2xl">
+          <div className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto overscroll-contain border-l-4 border-stone-900 bg-white shadow-2xl max-lg:pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b-4 border-stone-900 bg-yellow-300 p-5">
               <div>
                 <h2 className="text-xl font-black uppercase tracking-tighter">
@@ -794,7 +797,7 @@ export default function ModeAModal({
               </div>
               <button
                 onClick={() => setDrawerOpen(false)}
-                className="border-2 border-stone-900 bg-white p-2 hover:bg-red-600 hover:text-white"
+                className="border-2 border-stone-900 bg-white p-2 hover:bg-red-600 hover:text-white max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -815,7 +818,7 @@ export default function ModeAModal({
                       </p>
                       <button
                         onClick={() => setDrawerOpen(false)}
-                        className="mt-6 border-2 border-stone-900 bg-red-600 px-5 py-3 text-xs font-black uppercase text-white hover:bg-stone-900"
+                        className="mt-6 border-2 border-stone-900 bg-red-600 px-5 py-3 text-xs font-black uppercase text-white hover:bg-stone-900 max-lg:min-h-[44px]"
                       >
                         CONTINUE SHOPPING
                       </button>
@@ -844,7 +847,7 @@ export default function ModeAModal({
                                   onClick={() =>
                                     updateQuantity(item.product.id, -1)
                                   }
-                                  className="p-2 hover:bg-yellow-300"
+                                  className="p-2 hover:bg-yellow-300 max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
                                 >
                                   <Minus className="h-4 w-4" />
                                 </button>
@@ -855,14 +858,14 @@ export default function ModeAModal({
                                   onClick={() =>
                                     updateQuantity(item.product.id, 1)
                                   }
-                                  className="p-2 hover:bg-yellow-300"
+                                  className="p-2 hover:bg-yellow-300 max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
                                 >
                                   <Plus className="h-4 w-4" />
                                 </button>
                               </div>
                               <button
                                 onClick={() => removeItem(item.product.id)}
-                                className="border-2 border-stone-900 p-2 text-red-600 hover:bg-red-600 hover:text-white"
+                                className="border-2 border-stone-900 p-2 text-red-600 hover:bg-red-600 hover:text-white max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -981,7 +984,7 @@ export default function ModeAModal({
                 </p>
                 <button
                   onClick={() => setStep("cart")}
-                  className="mt-5 w-full border-2 border-stone-900 bg-white px-4 py-3 text-xs font-black uppercase hover:bg-stone-100"
+                  className="mt-5 w-full border-2 border-stone-900 bg-white px-4 py-3 text-xs font-black uppercase hover:bg-stone-100 max-lg:min-h-[44px]"
                 >
                   ← Back to Cart
                 </button>

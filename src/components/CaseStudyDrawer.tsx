@@ -175,7 +175,7 @@ export default function CaseStudyDrawer() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 right-4 z-[60] inline-flex items-center gap-2 rounded-full bg-[#31473A] px-4 py-2.5 text-xs font-semibold text-[#FDF6EF] shadow-[0_10px_30px_-8px_rgba(49,71,58,0.6)] transition-colors hover:bg-[#24352B] sm:bottom-6 sm:right-6"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] inline-flex max-lg:min-h-[44px] items-center gap-2 rounded-full bg-[#31473A] px-4 py-2.5 text-xs font-semibold text-[#FDF6EF] shadow-[0_10px_30px_-8px_rgba(49,71,58,0.6)] transition-colors hover:bg-[#24352B] sm:bottom-6 sm:right-6"
       >
         <BookOpen size={14} /> UX Case Study File
       </button>
@@ -221,7 +221,7 @@ export default function CaseStudyDrawer() {
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close case study"
-                    className="rounded-full border border-[#23262F]/15 p-2 text-[#23262F] transition hover:bg-[#23262F]/5"
+                    className="rounded-full border border-[#23262F]/15 p-2 text-[#23262F] transition hover:bg-[#23262F]/5 max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
                   >
                     <X size={16} />
                   </button>
@@ -240,7 +240,7 @@ export default function CaseStudyDrawer() {
                     role="tab"
                     aria-selected={tab === i}
                     onClick={() => setTab(i)}
-                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition ${
+                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition max-lg:min-h-[44px] ${
                       tab === i
                         ? 'bg-[#31473A] text-[#FDF6EF] shadow-sm'
                         : 'border border-[#23262F]/15 bg-white/80 text-[#23262F] hover:bg-white'
@@ -300,6 +300,8 @@ export default function CaseStudyDrawer() {
                     {active.takeaway}
                   </p>
                 </div>
+
+                <div aria-hidden className="h-[env(safe-area-inset-bottom)] lg:hidden" />
               </div>
             </motion.aside>
           </>

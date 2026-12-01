@@ -110,7 +110,7 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
   };
 
   const chip = (on: boolean) =>
-    `rounded-xl border px-4 py-3 text-left text-sm transition ${
+    `min-w-0 break-words rounded-xl border px-4 py-3 text-left text-sm transition max-lg:min-h-[44px] ${
       on
         ? 'border-[#22D3EE] bg-[#22D3EE]/15 font-medium text-white shadow-[0_0_20px_rgba(34,211,238,0.12)]'
         : 'border-white/15 bg-white/[0.03] text-white/80 hover:border-white/35 hover:bg-white/[0.06] hover:text-white'
@@ -124,7 +124,7 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
       aria-label="Study survey"
             className="fixed inset-0 z-[200] h-[100dvh] w-screen overflow-y-auto overscroll-contain bg-[#07090E]/95 p-4 text-white backdrop-blur-xl sm:p-8"
     >
-      <div className="mx-auto my-2 max-w-2xl rounded-3xl border border-white/15 bg-[#0C101A] p-5 text-white shadow-2xl sm:p-8">
+      <div className="mx-auto my-2 max-w-2xl max-lg:mb-[max(1.25rem,env(safe-area-inset-bottom))] rounded-3xl border border-white/15 bg-[#0C101A] p-5 text-white shadow-2xl sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
@@ -141,7 +141,7 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close survey"
-            className="rounded-full border border-white/15 bg-white/5 p-2 text-white/80 transition hover:bg-white/15 hover:text-white"
+            className="rounded-full border border-white/15 bg-white/5 p-2 text-white/80 transition hover:bg-white/15 hover:text-white max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
           >
             <X size={16} />
           </button>
@@ -159,7 +159,7 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="mt-7 rounded-full bg-white px-7 py-2.5 text-sm font-semibold text-[#07090E] transition hover:bg-white/90"
+              className="mt-7 rounded-full bg-white max-lg:min-h-[44px] px-7 py-2.5 text-sm font-semibold text-[#07090E] transition hover:bg-white/90"
             >
               Return to Case Study
             </button>

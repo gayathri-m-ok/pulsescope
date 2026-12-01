@@ -56,7 +56,9 @@ export default function ExperimentBriefing() {
     <div id="briefing" ref={containerRef} className="relative z-20 -mt-8 w-full lg:h-[320vh]">
       <motion.section
         key={isDesktop ? 'desktop' : 'mobile'}
-        style={rm || !isDesktop ? undefined : { y: sheetY }}
+        {...(isDesktop
+          ? { style: rm ? undefined : { y: sheetY } }
+          : mobileReveal(rm))}
         className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#EFEAE0] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
         <div className="mx-auto w-full max-w-[86rem] px-4 sm:px-8 lg:px-10">

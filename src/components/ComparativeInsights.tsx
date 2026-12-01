@@ -161,7 +161,9 @@ export default function ComparativeInsights() {
       {/* Full-bleed edge-to-edge #ECEAE2 canvas */}
       <motion.section
         key={isDesktop ? 'desktop' : 'mobile'}
-        style={rm || !isDesktop ? undefined : { y: sheetY }}
+        {...(isDesktop
+          ? { style: rm ? undefined : { y: sheetY } }
+          : mobileReveal(rm))}
         className="relative flex w-full items-center overflow-hidden bg-[#ECEAE2] shadow-[0_-24px_65px_rgba(24,36,29,0.22)] lg:sticky lg:top-0 lg:min-h-screen"
       >
         {/* RIGHT 1/3 FULL-HEIGHT FOREST-GREEN PANEL */}

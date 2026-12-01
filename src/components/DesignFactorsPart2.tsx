@@ -263,7 +263,9 @@ export default function DesignFactorsPart2() {
     <div id="factors-part-2" ref={containerRef} className="relative z-50 -mt-8 w-full lg:h-[350vh]">
       <motion.section
         key={isDesktop ? 'desktop' : 'mobile'}
-        style={rm || !isDesktop ? undefined : { y: sheetY }}
+        {...(isDesktop
+          ? { style: rm ? undefined : { y: sheetY } }
+          : mobileReveal(rm))}
         className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#F3ECE1] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
         <div className="relative mx-auto flex w-full max-w-[86rem] flex-col px-4 sm:px-8 lg:block lg:px-10">

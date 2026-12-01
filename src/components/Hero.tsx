@@ -101,7 +101,7 @@ export default function Hero() {
                     }
               }
               whileTap={rm ? undefined : { scale: 0.95 }}
-              className="rounded-full border border-white/45 bg-white/25 px-3.5 py-1.5 font-serif text-sm font-medium text-[#23262F] shadow-[0_4px_16px_rgba(35,38,47,0.06)] backdrop-blur-md transition-colors hover:border-white/70 hover:bg-white/45 hover:text-[#31473A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#31473A] sm:px-4 sm:text-base"
+              className="rounded-full border border-white/45 bg-white/25 max-lg:min-h-[44px] px-3.5 py-1.5 font-serif text-sm font-medium text-[#23262F] shadow-[0_4px_16px_rgba(35,38,47,0.06)] backdrop-blur-md transition-colors hover:border-white/70 hover:bg-white/45 hover:text-[#31473A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#31473A] sm:px-4 sm:text-base"
             >
               {label}
             </motion.button>
@@ -110,8 +110,8 @@ export default function Hero() {
       </nav>
 
       {/* Taller upper photo stage with object-[50%_30%] so top room above products is clearly visible */}
-      <div className="relative w-full bg-[#F4EDE4]">
-        <div className="relative w-full overflow-hidden">
+      <div className="relative w-full bg-[#F4EDE4] max-lg:bg-[#EDE3D8]">
+        <div className="relative w-full overflow-hidden max-lg:bg-[#EDE3D8]">
           {!imgFailed ? (
             <motion.div
               style={{ x: imgX, y: imgY }}
@@ -124,7 +124,7 @@ export default function Hero() {
                 src="/hero-stage.png"
                 alt="AURELIA Botanics skincare flat-lay with river pebbles, soap foam and baby's-breath flowers"
                 onError={() => setImgFailed(true)}
-                className="block h-[46svh] w-full object-cover object-center sm:h-[52svh] lg:h-[58vh]"
+                className="block h-[46svh] w-full object-contain object-center sm:h-[52svh] lg:h-[58vh] lg:object-cover"
               />
             </motion.div>
           ) : (
@@ -194,7 +194,7 @@ export default function Hero() {
               onClick={() => go('briefing')}
               whileHover={rm ? undefined : { y: -2, scale: 1.03 }}
               whileTap={rm ? undefined : { scale: 0.97 }}
-              className="group relative mt-3.5 inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#FDF6EF] px-6 py-2.5 text-sm font-semibold text-[#31473A] shadow-lg transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FDF6EF] sm:mt-4 sm:px-7 sm:py-3"
+              className="group relative mt-3.5 inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#FDF6EF] max-lg:min-h-[44px] px-6 py-2.5 text-sm font-semibold text-[#31473A] shadow-lg transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FDF6EF] sm:mt-4 sm:px-7 sm:py-3"
             >
               <span className="relative z-10 flex items-center gap-2">
                 Enter Experiment Studio{' '}
