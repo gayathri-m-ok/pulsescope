@@ -130,7 +130,7 @@ export default function ComparativeInsights() {
   const contentO = useTransform(sp, Array.of(0.64, 0.86), Array.of(0, 1));
   const contentY = useTransform(sp, Array.of(0.64, 0.86), Array.of(20, 0));
   return (
-    <div id="insights" ref={containerRef} className="relative z-50 -mt-8 h-[380vh] w-full">
+    <div id="insights" ref={containerRef} className="relative z-50 -mt-8 w-full lg:h-[380vh]">
       {/* Inline SVG liquid-refraction filter for the submerged "PulseScope" emblem */}
       <svg className="pointer-events-none absolute h-0 w-0" aria-hidden>
         <defs>
@@ -159,7 +159,7 @@ export default function ComparativeInsights() {
       {/* Full-bleed edge-to-edge #ECEAE2 canvas */}
       <motion.section
         style={rm ? undefined : { y: sheetY }}
-        className="sticky top-0 flex min-h-screen w-full items-center overflow-hidden bg-[#ECEAE2] shadow-[0_-24px_65px_rgba(24,36,29,0.22)]"
+        className="relative flex w-full items-center overflow-hidden bg-[#ECEAE2] shadow-[0_-24px_65px_rgba(24,36,29,0.22)] max-lg:!transform-none lg:sticky lg:top-0 lg:min-h-screen"
       >
         {/* RIGHT 1/3 FULL-HEIGHT FOREST-GREEN PANEL */}
         <motion.div
@@ -221,7 +221,7 @@ export default function ComparativeInsights() {
         </motion.div>
 
         {/* LEFT 60% CONTENT STAGE */}
-        <div className="relative z-20 mx-auto w-full max-w-[86rem] px-4 py-8 sm:px-8 lg:px-10">
+        <div className="relative z-20 mx-auto w-full max-w-[86rem] px-4 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-8">
           {/* Mobile Full-Width Water Pool Card (< lg) */}
           <div className="relative mb-6 w-full overflow-hidden rounded-3xl border-b-4 border-[#5E2A17] bg-[#1D2E25] shadow-md lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -243,7 +243,7 @@ export default function ComparativeInsights() {
 
           <motion.div
             style={rm ? undefined : { opacity: contentO, y: contentY }}
-            className="w-full min-w-0 lg:w-[58%]"
+            className="w-full min-w-0 max-lg:!opacity-100 max-lg:!transform-none lg:w-[58%]"
           >
             <span className="inline-flex items-center rounded-full border border-[#31473A]/20 bg-[#31473A]/10 px-3 py-0.5 font-mono text-[10px] font-bold tracking-widest text-[#31473A]">
               EMPIRICAL RESULTS • MODE A VS. MODE B

@@ -8,13 +8,10 @@ import SurveyModal from './SurveyModal';
 
 const SERIF = { fontFamily: 'var(--font-serif), Georgia, serif' } as const;
 
-// Smooth elliptical feathering dissolves outer studio edges invisibly into #EDE1CE
-const SERUM_MASK: React.CSSProperties = {
-  WebkitMaskImage:
-    'radial-gradient(ellipse 56% 62% at 50% 52%, #000 38%, rgba(0,0,0,0.45) 64%, transparent 86%)',
-  maskImage:
-    'radial-gradient(ellipse 56% 62% at 50% 52%, #000 38%, rgba(0,0,0,0.45) 64%, transparent 86%)',
-};
+// Feathered studio-edge mask: gentle on mobile (so the dropper cap is never faded or clipped),
+// original elliptical feathering on desktop. Written as full Tailwind classes.
+const SERUM_MASK_CLASSES =
+  '[-webkit-mask-image:radial-gradient(ellipse_72%_82%_at_50%_50%,#000_72%,transparent_100%)] [mask-image:radial-gradient(ellipse_72%_82%_at_50%_50%,#000_72%,transparent_100%)] lg:[-webkit-mask-image:radial-gradient(ellipse_56%_62%_at_50%_52%,#000_38%,rgba(0,0,0,0.45)_64%,transparent_86%)] lg:[mask-image:radial-gradient(ellipse_56%_62%_at_50%_52%,#000_38%,rgba(0,0,0,0.45)_64%,transparent_86%)]';
 
 export default function LaunchpadSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -45,11 +42,11 @@ export default function LaunchpadSection() {
   const actionsY = useTransform(sp, [0.58, 0.8], [28, 0]);
 
   return (
-    <div id="launchpad" ref={containerRef} className="relative z-30 -mt-8 h-[300vh] w-full">
+    <div id="launchpad" ref={containerRef} className="relative z-30 -mt-8 w-full lg:h-[300vh]">
       {/* #EDE1CE matches the exact studio cream backdrop of serum-bottle.png */}
       <motion.section
         style={rm ? undefined : { y: sheetY }}
-        className="sticky top-0 flex min-h-screen w-full items-center overflow-hidden rounded-t-[32px] bg-[#EDE1CE] py-10 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px]"
+        className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#EDE1CE] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] max-lg:!transform-none sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
         <div className="relative mx-auto w-full max-w-[86rem] px-4 sm:px-8 lg:px-10">
           {/* SERUM STAGE: y: '-50%' inside Framer Motion keeps it vertically centered both in middle & on right */}
@@ -64,7 +61,7 @@ export default function LaunchpadSection() {
                     scale: serumScale,
                   }
             }
-            className="relative z-20 mx-auto mb-6 flex w-full max-w-[380px] items-center justify-center sm:max-w-[460px] lg:absolute lg:top-1/2 lg:mb-0 lg:w-[40%] lg:max-w-[540px]"
+            className="relative z-20 mx-auto mb-6 flex w-full max-w-[380px] items-center justify-center sm:max-w-[460px] max-lg:!right-auto max-lg:!transform-none lg:absolute lg:top-1/2 lg:mb-0 lg:w-[40%] lg:max-w-[540px]"
           >
             {!imgFailed ? (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -72,8 +69,7 @@ export default function LaunchpadSection() {
                 src="/serum-bottle.png"
                 alt="AURELIA Botanics Vitamin C Serum with golden micro-glitter pool and pipette"
                 onError={() => setImgFailed(true)}
-                style={SERUM_MASK}
-                className="h-auto w-full object-contain"
+                className={`h-auto max-h-[220px] w-full object-contain sm:max-h-[260px] lg:max-h-none ${SERUM_MASK_CLASSES}`}
               />
             ) : (
               <div className="flex h-72 w-full items-center justify-center text-center font-serif text-xl italic text-[#31473A]">
@@ -84,10 +80,10 @@ export default function LaunchpadSection() {
 
           {/* LEFT COLUMN: Headline + Mode A / Mode B cards + survey bar */}
           <div className="relative z-10 mr-auto w-full min-w-0 lg:w-[58%]">
-            <motion.div style={rm ? undefined : { opacity: headOpacity, y: headY }}>
+            <motion.div style={ rm ? undefined : { opacity: headOpacity, y: headY } } className="max-lg:!opacity-100 max-lg:!transform-none">
               <div className="mb-3 h-1 w-24 overflow-hidden rounded-full bg-[#23262F]/10" aria-hidden>
                 <motion.div
-                  className="h-full origin-left rounded-full bg-[#31473A]"
+                  className="h-full origin-left rounded-full bg-[#31473A] max-lg:!transform-none"
                   style={{ scaleX: rm ? 1 : barScale }}
                 />
               </div>
@@ -105,7 +101,7 @@ export default function LaunchpadSection() {
             </motion.div>
             <motion.div
               style={rm ? undefined : { opacity: actionsOpacity, y: actionsY }}
-              className="mt-5 space-y-3.5"
+              className="mt-5 space-y-3.5 max-lg:!opacity-100 max-lg:!transform-none"
             >
               <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                 {/* MODE A CARD */}

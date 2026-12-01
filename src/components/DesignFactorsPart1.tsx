@@ -259,12 +259,12 @@ export default function DesignFactorsPart1() {
   ];
 
   return (
-    <div id="factors-part-1" ref={containerRef} className="relative z-40 -mt-8 h-[350vh] w-full">
+    <div id="factors-part-1" ref={containerRef} className="relative z-40 -mt-8 w-full lg:h-[350vh]">
             <motion.section
         style={rm ? undefined : { y: sheetY }}
-        className="sticky top-0 flex min-h-screen w-full items-center overflow-hidden rounded-t-[32px] bg-[#F3ECE1] py-10 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px]"
+        className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#F3ECE1] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] max-lg:!transform-none sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
-        <div className="relative mx-auto w-full max-w-[86rem] px-4 sm:px-8 lg:px-10">
+        <div className="relative mx-auto flex w-full max-w-[86rem] flex-col px-4 sm:px-8 lg:block lg:px-10">
           {/* LEFT STAGE: AURELIA Cream Jar */}
           <motion.div
             style={
@@ -277,7 +277,7 @@ export default function DesignFactorsPart1() {
                     scale: jarScale,
                   }
             }
-            className="pointer-events-none relative z-10 mx-auto mb-6 flex w-full max-w-[240px] items-center justify-center sm:max-w-[380px] max-lg:!left-auto max-lg:!transform-none lg:absolute lg:top-1/2 lg:mb-0 lg:w-[34%] lg:max-w-[460px]"
+            className="pointer-events-none relative z-10 mx-auto mb-6 flex w-full max-w-[240px] items-center justify-center max-lg:order-2 max-lg:mt-5 sm:max-w-[380px] max-lg:!left-auto max-lg:!transform-none lg:absolute lg:top-1/2 lg:mb-0 lg:w-[34%] lg:max-w-[460px]"
           >
 
             {!jarFailed ? (
@@ -287,7 +287,7 @@ export default function DesignFactorsPart1() {
                 alt="AURELIA Botanics Frosted Cream Jar"
                 onError={() => setJarFailed(true)}
                 style={JAR_MASK}
-                className="h-auto w-full object-contain"
+                className="h-auto max-h-[200px] w-full object-contain lg:max-h-none"
               />
             ) : (
               <div className="flex h-64 w-full items-center justify-center text-center font-serif text-xl italic text-[#31473A]">
@@ -297,12 +297,12 @@ export default function DesignFactorsPart1() {
           </motion.div>
 
                   {/* RIGHT COLUMN: Neutral Research Heading + 3 Frosted Glass Tilt Flashcards */}
-          <div className="relative z-30 ml-auto w-full min-w-0 lg:w-[63%]">
+          <div className="relative z-30 ml-auto w-full min-w-0 lg:w-[63%] max-lg:contents">
 
-            <motion.div style={rm ? undefined : { opacity: headO, y: headY }}>
+            <motion.div style={rm ? undefined : { opacity: headO, y: headY }} className="max-lg:order-1 max-lg:!opacity-100 max-lg:!transform-none">
               <div className="mb-3 h-1 w-24 overflow-hidden rounded-full bg-[#23262F]/10" aria-hidden>
                 <motion.div
-                  className="h-full origin-left rounded-full bg-[#31473A]"
+                  className="h-full origin-left rounded-full bg-[#31473A] max-lg:!transform-none"
                   style={{ scaleX: rm ? 1 : barScale }}
                 />
               </div>
@@ -322,7 +322,7 @@ export default function DesignFactorsPart1() {
             </motion.div>
 
             {/* 3 Frosted Glass Flashcards: Upper Demo + Lower Green Rectangular Text Box */}
-            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-5 max-lg:order-3 sm:grid-cols-3">
               {FACTORS_1_TO_3.map((factor, idx) => (
                 <Flashcard
                   key={factor.id}

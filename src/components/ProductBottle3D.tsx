@@ -580,11 +580,11 @@ function BottleMesh({
   });
 
   if (kind === 'serum') {
-    // 30ml Boston round: body bottom is local y = -1.0, so scale 0.68 at y = -0.56 rests at -1.24
+    // 30ml Boston round: body bottom is local y = -1.0, so scale 0.68 at y = -0.48 rests at -1.16
     return (
       <group
         ref={groupRef}
-        position={[0, -0.56, 0]}
+        position={[0, -0.48, 0]}
         rotation={[0, 0, 0]}
         scale={0.68}
       >
@@ -660,11 +660,11 @@ function BottleMesh({
   }
 
   if (kind === 'jar') {
-    // Body bottom is local y = -0.725, so scale 0.76 at y = -0.69 rests at about -1.24
+    // Body bottom is local y = -0.725, so scale 0.76 at y = -0.61 rests at about -1.16
     return (
       <group
         ref={groupRef}
-        position={[0, -0.69, 0]}
+        position={[0, -0.61, 0]}
         rotation={[0, 0, 0]}
         scale={0.76}
       >
@@ -710,10 +710,11 @@ function BottleMesh({
   }
 
   if (kind === 'cleanser') {
+    // Raised +0.08 so the tube base sits on the stone-contact plane at y = -1.16
     return (
       <group
         ref={groupRef}
-        position={[0, -0.075, 0]}
+        position={[0, 0.005, 0]}
         rotation={[0, 0, 0]}
         scale={0.82}
       >
@@ -765,11 +766,11 @@ function BottleMesh({
     );
   }
 
-  // Slender cylindrical pump bottle: body bottom is local y = -1.257, so scale 0.80 at y = -0.235 rests at -1.24
+  // Slender cylindrical pump bottle: body bottom is local y = -1.257, so scale 0.80 at y = -0.155 rests at -1.16
   return (
     <group
       ref={groupRef}
-      position={[0, -0.235, 0]}
+      position={[0, -0.155, 0]}
       rotation={[0, 0, 0]}
       scale={0.8}
     >
@@ -959,7 +960,7 @@ export default function ProductBottle3D({
         />
 
         <ContactShadows
-          position={[0, -1.24, 0]}
+          position={[0, -1.16, 0]}
           opacity={0.46}
           scale={2.5}
           blur={1.5}

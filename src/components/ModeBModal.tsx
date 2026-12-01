@@ -173,7 +173,7 @@ function ProductStageCard({
       className="flex h-full min-w-0 flex-col justify-between overflow-hidden max-lg:!opacity-100 max-lg:!transform-none rounded-[26px] border border-[#E4D8CA] bg-[#FBF8F3] p-3 shadow-[0_18px_40px_-20px_rgba(46,36,31,0.16)] sm:p-4"
     >
       {/* Pure stone-pebble stage: no overlays on the backdrop */}
-      <div className="relative h-[215px] w-full shrink-0 overflow-hidden rounded-xl border border-[#D4C4B4] bg-[#9CAF88] sm:h-[245px]">
+      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-xl border border-[#D4C4B4] bg-[#9CAF88] lg:aspect-[2/1]">
         <img src="/stages/product-pedestal-bg.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
         <ProductBottle3D type={p.type} name={p.name} c1={p.c1} c2={p.c2} ingredients={p.ingredients} className="relative z-10 h-full w-full" />
         <span className="pointer-events-none absolute right-3 top-3 z-20 rounded-full border border-[#D8B8AC] bg-[#FAF3EE]/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8C4A32] shadow-[0_1px_2px_rgba(46,36,31,0.08)] backdrop-blur-sm">
@@ -462,7 +462,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
 
       <section
         id="mode-b-hero"
-        className="relative isolate min-h-[760px] h-[100svh] overflow-hidden bg-[#EDE0D2]"
+        className="relative isolate h-[100svh] min-h-[600px] overflow-hidden bg-[#EDE0D2] lg:min-h-[760px]"
       >
         {/* Background atmosphere */}
         <div
@@ -490,7 +490,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
                     <img
             src="/mode-b-hero.png"
             alt="A woman with a gentle botanical skincare ritual"
-            className="absolute bottom-[5%] left-1/2 h-[90vh] max-h-[920px] w-[min(104vw,900px)] max-w-none -translate-x-1/2 scale-[1.03] object-contain object-bottom sm:bottom-[6%] sm:h-[96vh] sm:w-[min(98vw,980px)] sm:scale-[1.03]"
+            className="absolute inset-0 h-[100svh] min-h-[600px] w-full max-w-none object-cover object-center lg:inset-auto lg:bottom-[6%] lg:left-1/2 lg:h-[96vh] lg:min-h-0 lg:max-h-[920px] lg:w-[min(98vw,980px)] lg:-translate-x-1/2 lg:scale-[1.03] lg:object-contain lg:object-bottom"
             style={{
               maskImage:
                 'radial-gradient(ellipse 58% 66% at 50% 48%, black 52%, transparent 94%), linear-gradient(to right, transparent 0%, black 24%, black 76%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 74%, transparent 100%)',
@@ -578,10 +578,10 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
       <section
         id="mode-b-about"
         ref={aboutSectionRef}
-        className="relative z-30 -mt-8 h-[180vh] w-full bg-transparent"
+        className="relative z-30 -mt-8 w-full bg-transparent lg:h-[180vh]"
       >
                 <motion.div
-          className="sticky top-0 flex min-h-screen w-full flex-col justify-center overflow-hidden rounded-t-[36px] border-t border-[#DFD1C2] bg-[#F7F0E7] px-3 pb-4 pt-14 shadow-[0_-24px_65px_rgba(65,48,33,0.12)] sm:rounded-t-[48px] sm:px-6 sm:pb-5 sm:pt-16"
+          className="relative flex w-full flex-col justify-center overflow-hidden rounded-t-[36px] border-t border-[#DFD1C2] bg-[#F7F0E7] px-3 pb-10 pt-20 shadow-[0_-24px_65px_rgba(65,48,33,0.12)] max-lg:!transform-none sm:rounded-t-[48px] sm:px-6 sm:pb-12 sm:pt-24 lg:sticky lg:top-0 lg:min-h-screen lg:pb-5 lg:pt-16"
 
           style={{
             y: aboutSheetY,
@@ -589,7 +589,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
           }}
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-center">
-            <motion.div className="flex w-full flex-col items-center text-center" style={{ opacity: aboutHeaderOpacity }}>
+            <motion.div className="flex w-full flex-col items-center text-center max-lg:!opacity-100 max-lg:!transform-none" style={{ opacity: aboutHeaderOpacity }}>
               <span className="rounded-full border border-[#DCCFC1] bg-[#FBF7F1]/90 px-4 py-1.5 text-xs text-[#6E6258] shadow-2xs">
                The Aurelia Approach
               </span>
@@ -599,10 +599,10 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
               </h2>
             </motion.div>
 
-            <div className="flex sm:hidden w-full overflow-x-auto snap-x snap-mandatory gap-4 px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Botanical philosophy cards">
+            <div className="mt-8 grid w-full grid-cols-1 gap-4 px-4 pb-3 sm:grid-cols-2 sm:gap-5 lg:hidden" aria-label="Botanical philosophy cards">
               <motion.article
                 key="outer-left-mobile"
-                className="relative flex h-[305px] w-[228px] shrink-0 snap-center overflow-hidden rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
+                className="relative flex h-[305px] w-full max-w-[340px] justify-self-center overflow-hidden sm:last:col-span-2 rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
                 style={{ rotate: 0 }}
                 whileTap={{ scale: 1.02 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -616,7 +616,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
               </motion.article>
               <motion.article
                 key="inner-left-mobile"
-                className="relative flex h-[305px] w-[228px] shrink-0 snap-center overflow-hidden rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
+                className="relative flex h-[305px] w-full max-w-[340px] justify-self-center overflow-hidden sm:last:col-span-2 rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
                 style={{ rotate: 0 }}
                 whileTap={{ scale: 1.02 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -630,7 +630,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
               </motion.article>
               <motion.article
                 key="center-mobile"
-                className="relative flex h-[305px] w-[228px] shrink-0 snap-center overflow-hidden rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
+                className="relative flex h-[305px] w-full max-w-[340px] justify-self-center overflow-hidden sm:last:col-span-2 rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
                 style={{ rotate: 0 }}
                 whileTap={{ scale: 1.02 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -644,7 +644,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
               </motion.article>
               <motion.article
                 key="inner-right-mobile"
-                className="relative flex h-[305px] w-[228px] shrink-0 snap-center overflow-hidden rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
+                className="relative flex h-[305px] w-full max-w-[340px] justify-self-center overflow-hidden sm:last:col-span-2 rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
                 style={{ rotate: 0 }}
                 whileTap={{ scale: 1.02 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -658,7 +658,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
               </motion.article>
               <motion.article
                 key="outer-right-mobile"
-                className="relative flex h-[305px] w-[228px] shrink-0 snap-center overflow-hidden rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
+                className="relative flex h-[305px] w-full max-w-[340px] justify-self-center overflow-hidden sm:last:col-span-2 rounded-[26px] border border-[#E2D6C9] bg-[#FBF8F3] shadow-[0_22px_50px_-15px_rgba(48,39,34,0.18)]"
                 style={{ rotate: 0 }}
                 whileTap={{ scale: 1.02 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -672,7 +672,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
               </motion.article>
             </div>
 
-          <div className="mt-14 hidden w-full items-end justify-center -space-x-2 sm:flex lg:mt-16 lg:-space-x-3">
+          <div className="mt-14 hidden w-full items-end justify-center lg:mt-16 lg:flex lg:-space-x-3">
 
               <motion.div
                 className="relative z-10 shrink-0 hover:z-50"
@@ -777,7 +777,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
             </div>
 
                         <motion.div
-              className="relative z-20 mt-7 inline-flex max-w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-full border border-[#DCCFC1] bg-[#FBF7F1]/85 px-5 py-2.5 text-center text-[10px] tracking-[0.14em] text-[#5D4E43] shadow-xs backdrop-blur-md sm:mt-8 sm:px-7 sm:text-xs"
+              className="relative z-20 mt-7 inline-flex max-w-full flex-wrap max-lg:!opacity-100 max-lg:!transform-none items-center justify-center gap-x-6 gap-y-2 rounded-full border border-[#DCCFC1] bg-[#FBF7F1]/85 px-5 py-2.5 text-center text-[10px] tracking-[0.14em] text-[#5D4E43] shadow-xs backdrop-blur-md sm:mt-8 sm:px-7 sm:text-xs"
               style={{ opacity: purityOpacity }}
             >
 
@@ -807,7 +807,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
       <section id="mode-b-products" className="relative z-30 w-full bg-transparent">
         {/* Stage 3A */}
         <section ref={productsStageARef} aria-label="The collection, products one and two" className="relative z-30 -mt-8 w-full bg-transparent lg:h-[215vh]">
-          <motion.div style={{ y: stageASheetY, backgroundImage: 'radial-gradient(ellipse at 50% 45%, #F6EFE6 35%, #EADBC9 75%, #DECAB3 100%)' }} className="rounded-t-[36px] border-t border-[#D1BFA9] bg-[#F6EFE6] px-3 pb-4 pt-28 shadow-[0_-24px_65px_rgba(46,36,31,0.12)] sm:rounded-t-[48px] sm:px-6 sm:pt-24 lg:sticky lg:top-0 lg:flex lg:h-[100dvh] lg:flex-col lg:overflow-hidden">
+          <motion.div style={{ y: stageASheetY, backgroundImage: 'radial-gradient(ellipse at 50% 45%, #F6EFE6 35%, #EADBC9 75%, #DECAB3 100%)' }} className="rounded-t-[36px] border-t border-[#D1BFA9] bg-[#F6EFE6] px-3 pb-4 pt-36 shadow-[0_-24px_65px_rgba(46,36,31,0.12)] max-lg:!transform-none sm:rounded-t-[48px] sm:px-6 sm:pt-28 lg:sticky lg:top-0 lg:flex lg:h-[100dvh] lg:flex-col lg:overflow-hidden lg:pt-24">
             <motion.header className="mx-auto w-full max-w-5xl shrink-0 text-center max-lg:!opacity-100 max-lg:!transform-none" style={{ y: stageAHeaderY, opacity: stageAHeaderOpacity }}>
               <p className="text-[10px] font-semibold tracking-[0.25em] text-[#A85D40]">THE COLLECTION</p>
               <h2 className="mt-1.5 font-serif text-3xl font-normal italic tracking-[-0.01em] text-[#302722] sm:text-4xl lg:text-[2.95rem]">Meet your daily ritual.</h2>
@@ -836,7 +836,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
 
         {/* Stage 3B */}
         <section ref={productsStageBRef} aria-label="The collection, products three and four" className="relative z-30 -mt-8 w-full bg-transparent lg:h-[215vh]">
-          <motion.div style={{ y: stageBSheetY, backgroundImage: 'radial-gradient(ellipse at 50% 45%, #F6EFE6 35%, #EADBC9 75%, #DECAB3 100%)' }} className="rounded-t-[36px] border-t border-[#D1BFA9] bg-[#F6EFE6] px-3 pb-4 pt-28 shadow-[0_-24px_65px_rgba(46,36,31,0.12)] sm:rounded-t-[48px] sm:px-6 sm:pt-24 lg:sticky lg:top-0 lg:flex lg:h-[100dvh] lg:flex-col lg:overflow-hidden">
+          <motion.div style={{ y: stageBSheetY, backgroundImage: 'radial-gradient(ellipse at 50% 45%, #F6EFE6 35%, #EADBC9 75%, #DECAB3 100%)' }} className="rounded-t-[36px] border-t border-[#D1BFA9] bg-[#F6EFE6] px-3 pb-4 pt-36 shadow-[0_-24px_65px_rgba(46,36,31,0.12)] max-lg:!transform-none sm:rounded-t-[48px] sm:px-6 sm:pt-28 lg:sticky lg:top-0 lg:flex lg:h-[100dvh] lg:flex-col lg:overflow-hidden lg:pt-24">
             <motion.header className="mx-auto w-full max-w-5xl shrink-0 text-center max-lg:!opacity-100 max-lg:!transform-none" style={{ y: stageBHeaderY, opacity: stageBHeaderOpacity }}>
               <p className="text-[10px] font-semibold tracking-[0.25em] text-[#A85D40]">THE COLLECTION</p>
               <h2 className="mt-1.5 font-serif text-3xl font-normal italic tracking-[-0.01em] text-[#302722] sm:text-4xl lg:text-[2.95rem]">Seal &amp; shield your barrier.</h2>
@@ -870,7 +870,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
 
       <section
         id="mode-b-flash-sale"
-        className="relative z-30 -mt-8 rounded-t-[36px] border-t border-[#D1BFA9] bg-[#E8DCCF] px-5 pb-20 pt-28 shadow-[0_-24px_65px_rgba(46,36,31,0.12)] sm:rounded-t-[48px] sm:px-8 sm:pt-24"
+        className="relative z-30 -mt-8 rounded-t-[36px] border-t border-[#D1BFA9] bg-[#E8DCCF] px-5 pb-20 pt-36 shadow-[0_-24px_65px_rgba(46,36,31,0.12)] sm:rounded-t-[48px] sm:px-8 sm:pt-28 lg:pt-24"
       >
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -885,7 +885,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
           <div className="mx-auto mt-10 grid min-w-0 max-w-5xl gap-5 md:grid-cols-2">
             {FLASH_SALE_ITEMS.map((f) => (
               <article key={f.id} className="flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#D8C9B9] bg-[#F8F3EC] p-3 sm:p-4">
-                <div className="relative h-[205px] w-full overflow-hidden rounded-xl border border-[#D4C4B4] bg-[#9CAF88] sm:h-[230px]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#D4C4B4] bg-[#9CAF88] lg:aspect-[2/1]">
                   <img src="/stages/product-pedestal-bg.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
                   <ProductBottle3D type={f.type} name={f.name} c1={f.c1} c2={f.c2} className="relative z-10 h-full w-full" />
                   <span className="absolute right-3 top-3 z-20 rounded-full bg-[#3F493D] px-3 py-1.5 text-[10px] font-medium tracking-[0.12em] text-white">60% OFF</span>

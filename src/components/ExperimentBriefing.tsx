@@ -51,10 +51,10 @@ export default function ExperimentBriefing() {
   const labelsY = useTransform(sp, [0.74, 0.9], [16, 0]);
 
   return (
-    <div id="briefing" ref={containerRef} className="relative z-20 -mt-8 h-[320vh] w-full">
+    <div id="briefing" ref={containerRef} className="relative z-20 -mt-8 w-full lg:h-[320vh]">
       <motion.section
         style={rm ? undefined : { y: sheetY }}
-        className="sticky top-0 flex min-h-screen w-full items-center overflow-hidden rounded-t-[32px] bg-[#EFEAE0] py-10 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] sm:rounded-t-[44px]"
+        className="relative flex w-full items-center overflow-hidden rounded-t-[32px] bg-[#EFEAE0] py-12 shadow-[0_-20px_60px_rgba(24,36,29,0.2)] max-lg:!transform-none sm:rounded-t-[44px] sm:py-16 lg:sticky lg:top-0 lg:min-h-screen lg:py-10"
       >
         <div className="mx-auto w-full max-w-[86rem] px-4 sm:px-8 lg:px-10">
           <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
@@ -68,7 +68,7 @@ export default function ExperimentBriefing() {
                       scale: tubeScale,
                     }
               }
-              className="relative z-20 mx-auto flex w-full max-w-[460px] items-center justify-center sm:max-w-[580px] lg:-ml-12 xl:-ml-16"
+              className="relative z-20 mx-auto flex w-full max-w-[460px] items-center justify-center max-lg:!transform-none sm:max-w-[580px] lg:-ml-12 xl:-ml-16"
             >
               {!tubeFailed ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -77,7 +77,7 @@ export default function ExperimentBriefing() {
                   alt="AURELIA Botanics Cleanser Facewash with airy soap foam"
                   onError={() => setTubeFailed(true)}
                   style={TUBE_MASK}
-                  className="h-auto w-full object-contain"
+                  className="h-auto max-h-[210px] w-full object-contain sm:max-h-[250px] lg:max-h-none"
                 />
               ) : (
                 <div className="flex h-72 w-full items-center justify-center text-center font-serif text-xl italic text-[#31473A]">
@@ -88,13 +88,13 @@ export default function ExperimentBriefing() {
 
             {/* RIGHT: Narrative + Staggered Diagonal Foam Swirls (Mode A higher, Mode B lower-right) */}
             <div className="relative z-10 min-w-0">
-              <motion.div style={rm ? undefined : { opacity: textOpacity, y: textY }}>
+              <motion.div style={rm ? undefined : { opacity: textOpacity, y: textY }} className="max-lg:!opacity-100 max-lg:!transform-none">
                 <div
                   className="mb-4 h-1 w-24 overflow-hidden rounded-full bg-[#23262F]/10"
                   aria-hidden
                 >
                   <motion.div
-                    className="h-full origin-left rounded-full bg-[#31473A]"
+                    className="h-full origin-left rounded-full bg-[#31473A] max-lg:!transform-none"
                     style={{ scaleX: rm ? 1 : barScale }}
                   />
                 </div>
@@ -116,11 +116,11 @@ export default function ExperimentBriefing() {
                 {/* Foam Swirl 1 — MODE A (Positioned higher) */}
                 <motion.div
                   style={rm ? undefined : { opacity: foamOpacity, scale: foamScale, y: foamY }}
-                  className="relative flex min-h-[320px] flex-col items-center justify-center rounded-[28px] border border-[#8B4A2B]/30 bg-gradient-to-br from-[#9E522B]/20 via-[#7A3B1E]/15 to-[#F7ECE3]/80 p-7 text-center shadow-[0_20px_50px_-16px_rgba(35,38,47,0.16)] backdrop-blur-xl sm:-mt-2 sm:min-h-[360px] sm:p-8"
+                  className="relative flex min-h-[320px] flex-col items-center justify-center max-lg:!opacity-100 max-lg:!transform-none rounded-[28px] border border-[#8B4A2B]/30 bg-gradient-to-br from-[#9E522B]/20 via-[#7A3B1E]/15 to-[#F7ECE3]/80 p-7 text-center shadow-[0_20px_50px_-16px_rgba(35,38,47,0.16)] backdrop-blur-xl sm:-mt-2 sm:min-h-[360px] sm:p-8"
                 >
                   <motion.div
                     style={rm ? undefined : { opacity: labelsOpacity, y: labelsY }}
-                    className="relative z-10 max-w-[270px]"
+                    className="relative z-10 max-w-[270px] max-lg:!opacity-100 max-lg:!transform-none"
                   >
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3E1907] px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-[#FDF6EF] shadow-sm">
                       <Lock size={11} /> MODE A
@@ -137,11 +137,11 @@ export default function ExperimentBriefing() {
                 {/* Foam Swirl 2 — MODE B (Positioned lower and slightly right) */}
                 <motion.div
                   style={rm ? undefined : { opacity: foamOpacity, scale: foamScale, y: foamY }}
-                  className="relative flex min-h-[320px] flex-col items-center justify-center rounded-[28px] border border-[#31473A]/25 bg-gradient-to-br from-[#8FA68A]/25 via-[#31473A]/12 to-[#F4F8F2]/85 p-7 text-center shadow-[0_20px_50px_-16px_rgba(35,38,47,0.16)] backdrop-blur-xl sm:mt-16 sm:min-h-[360px] sm:translate-x-4 sm:p-8"
+                  className="relative flex min-h-[320px] flex-col items-center justify-center max-lg:!opacity-100 max-lg:!transform-none rounded-[28px] border border-[#31473A]/25 bg-gradient-to-br from-[#8FA68A]/25 via-[#31473A]/12 to-[#F4F8F2]/85 p-7 text-center shadow-[0_20px_50px_-16px_rgba(35,38,47,0.16)] backdrop-blur-xl sm:mt-16 sm:min-h-[360px] sm:translate-x-4 sm:p-8"
                 >
                   <motion.div
                     style={rm ? undefined : { opacity: labelsOpacity, y: labelsY }}
-                    className="relative z-10 max-w-[270px]"
+                    className="relative z-10 max-w-[270px] max-lg:!opacity-100 max-lg:!transform-none"
                   >
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#31473A] px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-[#FDF6EF] shadow-sm">
                       <Sparkles size={11} /> MODE B
