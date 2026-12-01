@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; background: #F8F7F4; }
+/* !important overrides the body classes still set in layout.tsx */
+body { background: #F8F7F4 !important; color: #23262F !important; overflow-x: clip; font-family: var(--font-jakarta), sans-serif; }
+html, body { max-width: 100%; overflow-x: clip; }
+
+/* Hides the old cloud backdrop that layout.tsx still renders (direct child of body) */
+body > div[aria-hidden='true'].fixed { display: none; }
+
+::selection { background: #74B27B; color: #23262F; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(49,71,58,.45); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .glass { @apply rounded-3xl border border-[#23262F]/10 bg-[#FDF6EF]/80 backdrop-blur-xl; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
