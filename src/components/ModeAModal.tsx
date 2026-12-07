@@ -27,6 +27,7 @@ import {
   STUDIO,
 } from "@/data/mockData";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+import { recordCheckout, useModeTimer } from "@/utils/telemetry";
 
 interface Product {
   id: string;
@@ -168,6 +169,7 @@ export default function ModeAModal({
 }) {
   const [mounted, setMounted] = useState(false);
   useBodyScrollLock();
+  useModeTimer("A");
   const [cart, setCart] = useState([] as CartItem[]);
   const [step, setStep] = useState("cart" as CheckoutStep);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -259,6 +261,7 @@ export default function ModeAModal({
   // Simulated order completion — no real payment processing.
   function completeOrder() {
     if (cart.length === 0) return;
+    recordCheckout("A");
     setOrderNumber(`AU-${Math.floor(100000 + Math.random() * 900000)}`);
     setStep("done");
   }

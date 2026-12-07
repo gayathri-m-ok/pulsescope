@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { X, Loader2, CheckCircle2 } from 'lucide-react';
 import { submitToGoogleSheets } from '@/data/mockData';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
+import { getTelemetry } from '@/utils/telemetry';
 
 const CELLS = [
   'Mode A: Static + High-Urgency Storefront',
@@ -62,6 +63,7 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
     q6: '',
   });
     const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const [sessionId, setSessionId] = useState('');
   useBodyScrollLock();
 
   useEffect(() => {
@@ -84,17 +86,22 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
     if (!ready) return;
     setState('loading');
 
+    // Objective, anonymous interaction metrics sent alongside the self-report answers
+    const telemetry = getTelemetry();
+    setSessionId(telemetry.sessionId);
+
     try {
       const r = await submitToGoogleSheets({
         type: 'HCI_2X2_SURVEY',
         ...a,
+        ...telemetry,
       });
 
       try {
         const existing = JSON.parse(
           window.localStorage.getItem('pulsescope_survey_responses') || '[]'
         );
-        existing.push({ timestamp: new Date().toISOString(), ...a });
+        existing.push({ timestamp: new Date().toISOString(), ...a, ...telemetry });
         window.localStorage.setItem(
           'pulsescope_survey_responses',
           JSON.stringify(existing)
@@ -156,6 +163,11 @@ export default function SurveyModal({ onClose }: { onClose: () => void }) {
             <p className="mt-1.5 text-sm text-white/65">
               Thank you for contributing to the PulseScope UX study.
             </p>
+            {sessionId && (
+              <p className="mx-auto mt-4 w-fit rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] tracking-wide text-white/60">
+                Session ID: {sessionId}
+              </p>
+            )}
             <button
               type="button"
               onClick={onClose}

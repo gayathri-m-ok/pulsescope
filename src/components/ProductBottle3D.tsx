@@ -9,6 +9,7 @@ import {
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, OrbitControls } from '@react-three/drei';
+import { increment3DRotation } from '@/utils/telemetry';
 
 export interface ProductBottle3DProps {
   type?: string;
@@ -1061,6 +1062,7 @@ export default function ProductBottle3D({
           maxPolarAngle={Math.PI / 1.75}
           rotateSpeed={0.75}
           onStart={() => {
+            increment3DRotation();
             setIsInteracting(true);
           }}
           onEnd={() => {

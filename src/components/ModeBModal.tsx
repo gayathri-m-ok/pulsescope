@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
+import { getTelemetry, recordCheckout, useModeTimer } from '@/utils/telemetry';
 import { mobileReveal, useIsDesktop } from '@/hooks/useIsDesktop';
 import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, useMotionValue, type MotionValue } from 'framer-motion';
 import {
@@ -118,6 +119,7 @@ export default function ModeBModal({
   const [mounted, setMounted] = useState(false);
 
   useBodyScrollLock();
+  useModeTimer('B');
 
   useEffect(() => {
     setMounted(true);
@@ -327,6 +329,7 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
       const result = await submitToGoogleSheets({
         type: 'STUDIO_INQUIRY',
         mode: 'B',
+        sessionId: getTelemetry().sessionId,
         ...form,
       });
 
@@ -1325,7 +1328,10 @@ function ModeBContent({ onClose }: { onClose: () => void }) {
                   <button
                     type="button"
                     disabled={bag.length === 0}
-                    onClick={() => setCheckoutStep('done')}
+                    onClick={() => {
+                      recordCheckout('B');
+                      setCheckoutStep('done');
+                    }}
                     className="w-full rounded-full bg-[#393F34] px-5 py-3.5 text-sm font-medium text-white transition hover:bg-[#515A49] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Place Order (${subtotal.toFixed(2)})
