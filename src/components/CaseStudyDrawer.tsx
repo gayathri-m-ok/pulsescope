@@ -247,6 +247,24 @@ export default function CaseStudyDrawer() {
                     UX Case Study File
                   </h2>
                 </div>
+<div className="flex items-center gap-2.5">
+  <a
+    href="/PulseScope_IEEE_Preprint.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-1.5 rounded-full border border-[#31473A]/25 bg-[#31473A]/10 px-3.5 py-1.5 text-xs font-semibold text-[#31473A] transition hover:bg-[#31473A]/20"
+  >
+    <BookOpen size={13} /> IEEE Preprint (PDF)
+  </a>
+  <button
+    type="button"
+    onClick={() => setOpen(false)}
+    aria-label="Close case study"
+    className="rounded-full border border-[#23262F]/15 p-2 text-[#23262F] transition hover:bg-[#23262F]/5 max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
+  >
+    <X size={16} />
+  </button>
+</div>
 
                 <div className="flex items-center gap-2.5">
                   <button
