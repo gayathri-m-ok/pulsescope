@@ -249,14 +249,15 @@ export default function CaseStudyDrawer() {
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <a
-                    href="/PulseScope_IEEE_Preprint.pdf"
+                                    <a
+                    href="/Gayathri_Mohandas_PulseScope_IEEE.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-full border border-[#31473A]/25 bg-[#31473A]/10 px-3.5 py-1.5 text-xs font-semibold text-[#31473A] transition hover:bg-[#31473A]/20"
                   >
                     <BookOpen size={13} /> IEEE Preprint (PDF)
                   </a>
+
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
