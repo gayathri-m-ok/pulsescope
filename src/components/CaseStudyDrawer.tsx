@@ -256,16 +256,6 @@ export default function CaseStudyDrawer() {
   >
     <BookOpen size={13} /> IEEE Preprint (PDF)
   </a>
-  <button
-    type="button"
-    onClick={() => setOpen(false)}
-    aria-label="Close case study"
-    className="rounded-full border border-[#23262F]/15 p-2 text-[#23262F] transition hover:bg-[#23262F]/5 max-lg:inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:items-center max-lg:justify-center"
-  >
-    <X size={16} />
-  </button>
-</div>
-
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
